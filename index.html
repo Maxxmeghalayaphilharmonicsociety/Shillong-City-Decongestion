@@ -1,468 +1,771 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shillong Peak Ropeway Watch | Central Civic Portal</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'Georgia', 'serif'],
-                        heading: ['Cinzel', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shillong Peak Ropeway Watch | Public Audit, Legal & Tribal Cost-Benefit Portal</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-alt: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #2d3b55;
+      --accent-emerald: #10b981;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+      --accent-crimson: #ef4444;
+      --accent-crimson-bg: rgba(239, 68, 68, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-blue: #3b82f6;
+      --accent-blue-bg: rgba(59, 130, 246, 0.14);
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-scale: 1;
+    }
 
-    <!-- Google Fonts & Font Awesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+      --accent-crimson: #dc2626;
+      --accent-crimson-bg: rgba(220, 38, 38, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.1);
+      --accent-blue: #2563eb;
+      --accent-blue-bg: rgba(37, 99, 235, 0.1);
+      --accent-purple: #9333ea;
+      --accent-cyan: #0891b2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
 
-    <style>
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
-        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 4px; }
-        #progress-bar { width: 0%; transition: width 0.1s ease-out; }
-        mark.highlight { background-color: #fef08a; color: #000; padding: 0.1em 0.3em; border-radius: 0.2em; }
-        mark.highlight.current { background-color: #f59e0b; color: #000; font-weight: bold; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5); }
-        .dark mark.highlight { background-color: #854d0e; color: #fff; }
-        .dark mark.highlight.current { background-color: #d97706; color: #fff; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Print styling for clean article PDF export */
-        @media print {
-            body { background: white !important; color: black !important; font-size: 11pt; }
-            .no-print { display: none !important; }
-            nav, header, .hero-cards { display: none !important; }
-            #printable-article { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: white !important; color: black !important; width: 100% !important; }
-            a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 80%; }
-        }
-    </style>
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Top Civic Portal Utility Bar */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .utility-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .nav-pill.active {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      padding: 0.2rem 0.4rem;
+      width: 145px;
+      outline: none;
+    }
+
+    .search-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0 0.35rem;
+      white-space: nowrap;
+    }
+
+    .btn-tool {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.32rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #ffffff;
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      color: #ffffff;
+    }
+
+    mark.search-hl {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    mark.search-hl.current-hl {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-header {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-emerald);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .badge-emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .badge-crimson {
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+      border: 1px solid var(--accent-crimson);
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    .hero-header h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      max-width: 980px;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.85rem;
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .kpi-card.crimson::before { background: var(--accent-crimson); }
+    .kpi-card.amber::before { background: var(--accent-amber); }
+    .kpi-card.blue::before { background: var(--accent-blue); }
+    .kpi-card.emerald::before { background: var(--accent-emerald); }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.68rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-card.crimson .kpi-value { color: var(--accent-crimson); }
+    .kpi-card.amber .kpi-value { color: var(--accent-amber); }
+    .kpi-card.blue .kpi-value { color: var(--accent-blue); }
+    .kpi-card.emerald .kpi-value { color: var(--accent-emerald); }
+
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Portal Navigation Directory Cards */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .dir-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dir-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-emerald);
+    }
+
+    .dir-card.featured-new {
+      border-color: var(--accent-crimson);
+      border-top: 4px solid var(--accent-crimson);
+    }
+
+    .dir-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+
+    .dir-tag.crimson {
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+    }
+
+    .dir-tag.blue {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+    }
+
+    .dir-tag.amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    .dir-tag.emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    .dir-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .dir-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .dir-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .dir-btn:hover {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .dir-card.featured-new .dir-btn {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+
+    .dir-card.featured-new .dir-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Civic Alert Callout */
+    .alert-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-amber);
+      border-radius: 12px;
+      padding: 1.65rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .alert-panel h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .alert-panel p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .alert-list {
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .alert-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .utility-bar { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .hero-header, .kpi-card, .dir-card, .alert-panel {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+<body>
 
-    <!-- Reading Progress Bar -->
-    <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-200 dark:bg-slate-800 z-50 no-print">
-        <div id="progress-bar" class="h-full bg-amber-600 dark:bg-amber-500"></div>
+  <!-- Sticky Navigation & Accessibility Bar -->
+  <header class="utility-bar">
+    <div class="utility-inner">
+      <nav class="portal-nav" aria-label="Portal Navigation">
+        <a href="index.html" class="nav-pill active">🏠 Home</a>
+        <a href="audit_report.html" class="nav-pill">📊 Forensic Audit</a>
+        <a href="administrative_irregularities.html" class="nav-pill">⚖️ Irregularities</a>
+        <a href="questions.html" class="nav-pill">📜 Representation</a>
+        <a href="cost_benefit_analysis.html" class="nav-pill">💰 Tribal Cost-Benefit</a>
+      </nav>
+
+      <div class="controls-group">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search portal..." aria-label="Search page text" />
+          <span class="search-count" id="searchCount">0/0</span>
+          <button class="btn-tool" id="nextMatchBtn" title="Next match">Next ▾</button>
+        </div>
+        <button class="btn-tool" id="fontDec" title="Decrease font size">A-</button>
+        <button class="btn-tool" id="fontReset" title="Reset font size">A</button>
+        <button class="btn-tool" id="fontInc" title="Increase font size">A+</button>
+        <button class="btn-tool" id="themeToggle" title="Toggle Light/Dark theme">☀️ Light</button>
+        <button class="btn-tool" id="copyBtn" title="Copy page summary">📋 Copy</button>
+        <button class="btn-tool btn-primary" onclick="window.print()" title="Print or Save as PDF">🖨️ Print / PDF</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Navigation Header -->
-    <nav class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center space-x-3">
-                    <div class="p-2 bg-slate-900 text-amber-500 rounded-lg dark:bg-amber-500 dark:text-slate-950">
-                        <i class="fa-solid fa-scale-balanced text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="block text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">Civic Portal</span>
-                        <a href="index.html" class="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white">Shillong Peak Ropeway Watch</a>
-                    </div>
-                </div>
+  <main class="container" id="mainContent">
 
-                <!-- Desktop Subpage Menu & Controls -->
-                <div class="hidden md:flex items-center space-x-2">
-                    <div class="flex items-center space-x-1 border-r border-slate-300 dark:border-slate-700 pr-3">
-                        <a href="cost_benefit_analysis.html" class="nav-pill active">💰 Tribal Cost-Benefit</a>
-                        <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 shadow-sm">Home</a>
-                        <a href="audit_reports.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-950 hover:text-emerald-300 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition">Audits</a>
-                        <a href="administrative_irregularities.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-950 hover:text-rose-300 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition">Irregularities</a>
-                        <a href="questions.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-amber-950 hover:text-amber-300 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition">Questions</a>
-                    </div>
+    <!-- Hero Banner -->
+    <section class="hero-header">
+      <div class="badge-row">
+        <span class="badge badge-emerald">Public Interest Documentation Portal</span>
+        <span class="badge badge-crimson">₹151 Crore Lum Shyllong Ropeway Audit</span>
+        <span class="badge badge-amber">Sixth Schedule, NGT & Fiscal Accountability</span>
+      </div>
+      <h1>Shillong Peak Ropeway Watch: Civic Evidence, Legal Audit & Tribal Cost-Benefit Portal</h1>
+      <p class="hero-subtitle">
+        Independent public-interest documentation examining the ₹151 Crore Lum Shyllong (Shillong Peak) Ropeway Project across Lawsohtun, Madan Laban, and Riat Laban. Inspect official procurement records, NGT watershed directives, Sixth Schedule violations, formal citizen representations, and the fiscal cost-benefit reality for local tribal residents.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Domain:</strong> shillongropewaywatch.in</span>
+        <span><strong>Project Corridor:</strong> Lawsohtun / Madan Laban to Lum Shyllong (913 m)</span>
+        <span><strong>Total Outlay:</strong> ₹151.00 Crore (₹80.89 Cr NDB Loan + ₹70.11 Cr PM-DevINE)</span>
+      </div>
+    </section>
 
-                    <!-- Search Input with Find Next Button -->
-                    <div class="flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-full px-2 py-0.5">
-                        <div class="relative flex items-center">
-                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 text-slate-400 text-xs"></i>
-                            <input type="text" id="searchInput" placeholder="Search site..." class="pl-7 pr-6 py-1 text-xs rounded-l-full bg-transparent focus:outline-none text-slate-800 dark:text-slate-200 w-24 focus:w-32 transition-all">
-                            <button id="clearSearch" class="hidden absolute right-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-                        <button id="findNextBtn" disabled title="Find Next Occurrence" class="px-2 py-1 bg-amber-600 hover:bg-amber-700 disabled:opacity-40 disabled:hover:bg-amber-600 text-white rounded-full text-[10px] font-semibold transition flex items-center space-x-1">
-                            <span>Next</span>
-                            <span id="matchCount" class="text-[9px] bg-black/20 px-1 rounded">0/0</span>
-                        </button>
-                    </div>
+    <!-- 4 Key Project Figures -->
+    <section class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total Capital Outlay</div>
+        <div class="kpi-value">₹151.00 Cr</div>
+        <div class="kpi-desc">Funded via ₹80.89 Cr New Development Bank (NDB) debt and ₹70.11 Cr PM-DevINE central grant.</div>
+      </div>
 
-                    <!-- Font Sizing & Theme Toggle -->
-                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg p-0.5">
-                        <button onclick="adjustFontSize(-1)" class="px-1.5 py-1 text-slate-600 dark:text-slate-300 text-xs font-bold">A-</button>
-                        <span class="text-[9px] text-slate-400 px-0.5 border-x border-slate-300 dark:border-slate-700">Font</span>
-                        <button onclick="adjustFontSize(1)" class="px-1.5 py-1 text-slate-600 dark:text-slate-300 text-xs font-bold">A+</button>
-                    </div>
-                    <button onclick="window.print()" title="Print Full Page" class="p-2 text-slate-600 dark:text-slate-300 hover:text-amber-500 rounded-lg"><i class="fa-solid fa-print"></i></button>
-                    <button id="themeToggle" title="Toggle Theme" class="p-2 text-slate-600 dark:text-slate-300 hover:text-amber-500 rounded-lg">
-                        <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:inline"></i>
-                    </button>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button id="mobileMenuBtn" class="p-2 text-slate-700 dark:text-slate-200"><i class="fa-solid fa-bars text-xl"></i></button>
-                </div>
-            </div>
-        </div>
-        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3">
-            <div class="flex items-center space-x-2">
-                <div class="relative flex-1">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                    <input type="text" id="searchInputMobile" placeholder="Search site..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
-                </div>
-                <button id="findNextBtnMobile" class="px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-semibold">Next <span id="matchCountMobile">0/0</span></button>
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-center text-xs font-semibold">
-                <a href="cost_benefit_analysis.html" class="nav-pill active">💰 Tribal Cost-Benefit</a>
-                <a href="index.html" class="p-2 bg-amber-500 text-slate-950 rounded-lg">Home</a>
-                <a href="audit_reports.html" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">Audit Reports</a>
-                <a href="administrative_irregularities.html" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">Administrative Irregulatities</a>
-                <a href="questions.html" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">Questions</a>
-            </div>
-        </div>
-    </nav>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Net Tribal Revenue Share</div>
+        <div class="kpi-value">0.00% (₹0)</div>
+        <div class="kpi-desc">Zero recurring share from tickets, 305 parking bays, SGST, or IMFL liquor excise reaches KHADC or Dorbars.</div>
+      </div>
 
-    <!-- Main Landing Content -->
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div id="printable-area" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-8 sm:p-12 space-y-12">
-            
-            <!-- Hero Section -->
-            <div class="text-center space-y-3 border-b border-slate-200 dark:border-slate-800 pb-10 hero-cards">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200">CENTRAL CIVIC REPOSITORY</span>
-                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Shillong Peak Ropeway Project Portal</h1>
-                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Independent evidentiary submissions, forensic audit reports, and statutory compliance cross-verifications for the ₹151 Crore Shillong Peak Ropeway Project.</p>
-            </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Watershed & Tree Impact</div>
+        <div class="kpi-value">211.5 KLD</div>
+        <div class="kpi-desc">211,500 litres/day water demand and 544 mature trees marked in Lawsohtun spring recharge zone.</div>
+      </div>
 
-            <!-- Subpage Navigation Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 hero-cards">
-                <a href="audit_reports.html" class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-emerald-500 transition group shadow-sm">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-3 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 rounded-lg"><i class="fa-solid fa-file-shield text-lg"></i></div>
-                        <h2 class="font-heading text-base font-bold group-hover:text-emerald-500 transition">Forensic Audit Reports</h2>
-                    </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Examines MoEF&amp;CC environmental clearance appraisals, NDB sovereign loan terms, and PM-DevINE rules.</p>
-                </a>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Induced Traffic Load</div>
+        <div class="kpi-value">258 - 305 Bays</div>
+        <div class="kpi-desc">New terminal parking bays inside narrow residential lanes, repeating the New Shillong Township failure.</div>
+      </div>
+    </section>
 
-                <a href="administrative_irregularities.html" class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-rose-500 transition group shadow-sm">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-3 bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 rounded-lg"><i class="fa-solid fa-triangle-exclamation text-lg"></i></div>
-                        <h2 class="font-heading text-base font-bold group-hover:text-rose-500 transition">Administrative Irregularities</h2>
-                    </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Exposes procedural oversteps across Umiam Resort &amp; Spa and Shillong Peak ropeway developments.</p>
-                </a>
+    <!-- Complete Portal Directory -->
+    <section>
+      <h2 class="section-title">Portal Evidence & Analysis Sections</h2>
+      <p class="section-desc">Select any module below to examine primary documents, legal citations, visual flowcharts, and budget breakdowns.</p>
 
-                <a href="questions.html" class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-amber-500 transition group shadow-sm">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-3 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 rounded-lg"><i class="fa-solid fa-circle-question text-lg"></i></div>
-                        <h2 class="font-heading text-base font-bold group-hover:text-amber-500 transition">Formal Representation</h2>
-                    </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Presents core interlinked questions regarding traffic decongestion, hydrological risks, and security.</p>
-                </a>
-            </div>
+      <div class="directory-grid">
 
-            <!-- Article Section with PDF Export ID -->
-            <article id="printable-article" class="space-y-8 pt-8 border-t border-slate-200 dark:border-slate-800">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
-                    <div class="space-y-2">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 uppercase tracking-widest">Special Feature Report</span>
-                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-snug">
-                            🌲 The Battle for Lum Shyllong: Inside the Crisis Over Shillong’s Fragile Water Catchment
-                        </h2>
-                    </div>
-                    <button onclick="printArticleOnly()" title="Download Article as PDF" class="no-print px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md transition flex items-center space-x-2 shrink-0">
-                        <i class="fa-solid fa-file-pdf text-sm"></i>
-                        <span>Download Article PDF</span>
-                    </button>
-                </div>
+        <!-- New Featured Card: Tribal Cost-Benefit Analysis -->
+        <article class="dir-card featured-new">
+          <div>
+            <span class="dir-tag crimson">New Analysis • Fiscal & Budget Audit</span>
+            <h3>💰 Tribal Cost-Benefit Analysis</h3>
+            <p>
+              Exposes how the annual State Budget locks tribal communities out of direct ticket revenue, SGST, and IMFL liquor excise, why the project repeats the failed New Shillong Township decongestion model, and why it is already a failed project before conception.
+            </p>
+          </div>
+          <a href="cost_benefit_analysis.html" class="dir-btn">Open Tribal Cost-Benefit Analysis →</a>
+        </article>
 
-                <div class="font-serif text-slate-700 dark:text-slate-300 space-y-6 text-sm sm:text-base leading-relaxed bg-gradient-to-br from-slate-50 to-emerald-50/30 dark:from-slate-800/40 dark:to-slate-900 p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <p>
-                        Rising above the congested streets of Meghalaya’s capital, the north-facing slopes of Shillong Peak, known locally as Ka Dymmiew (the forest where sunlight rarely reaches the ground), have long functioned as the city’s silent lifeline. Beneath its dense canopy lie nine perennial and seasonal streams, including Um Jasai, Um Sohkhlur, and Wah Risa, which feed the drinking water supply for Greater Laban, Shillong city, and the Umiam reservoir downstream.
-                    </p>
-                    <p>
-                        Today, that forest is at the center of an escalating environmental, legal, and political standoff. What the Meghalaya government promotes as a ₹151-crore flagship tourism project, the Shillong Peak Ropeway, has been met with sustained street protests, administrative clashes, and accusations that vital environmental safeguards were quietly sidelined to make way for commercial development.
-                    </p>
+        <!-- Card 2: Forensic Audit -->
+        <article class="dir-card">
+          <div>
+            <span class="dir-tag blue">Technical & Financial Scrutiny</span>
+            <h3>📊 Forensic Audit Report</h3>
+            <p>
+              Examines project cost escalations, implied consultancy overheads, PM-DevINE funding eligibility contradictions, and the engineering mismatch between a 913 m tourist gondola and urban mass transit claims.
+            </p>
+          </div>
+          <a href="audit_report.html" class="dir-btn">Read Forensic Audit →</a>
+        </article>
 
-                    <div class="space-y-3 pt-4">
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400 flex items-center space-x-2">
-                            <span>📜 A Protected Forest Left in Legal Limbo</span>
-                        </h3>
-                        <p>
-                            The roots of the current crisis stretch back twenty-five years. In 2001, the state government officially recognized Lawsohtun as one of Shillong’s last remaining urban lungs, recommending a complete ban on all construction, whether public, private, or military. Yet, for a quarter-century, the area was never formally notified under the Meghalaya Protection of Catchment Areas Act, 1990.
-                        </p>
-                    </div>
+        <!-- Card 3: Administrative Irregularities -->
+        <article class="dir-card">
+          <div>
+            <span class="dir-tag amber">Statutory & Environmental Record</span>
+            <h3>⚖️ Administrative Irregularities</h3>
+            <p>
+              Documents buried National Green Tribunal (NGT) directives protecting Lawsohtun springs, the October 27, 2026 KHADC halt order over missing trading licenses, and environmental clearance loopholes.
+            </p>
+          </div>
+          <a href="administrative_irregularities.html" class="dir-btn">Inspect Irregularities →</a>
+        </article>
 
-                    <div class="space-y-3 pt-4">
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-amber-700 dark:text-amber-400 flex items-center space-x-2">
-                            <span>⚖️ Legal Standoff and Commercial Expansion</span>
-                        </h3>
-                        <p>
-                            Following a 2021 National Green Tribunal (NGT) order halting a proposed Indian Army housing project, the state was directed to evaluate protecting the zone within four months, a process that remains unresolved. While officials cite the need for landowner consent under the 1990 Act, critics note that similar protections were swiftly applied elsewhere while Lum Shyllong remained exposed.
-                        </p>
-                        <p>
-                            The ₹151-crore ropeway project, backed by the New Development Bank and PM-DevINE, bypassed mandatory EIA public hearings due to a 2022 central exemption for aerial ropeways. Although officials frame the 913-metre gondola as low-impact, project blueprints reveal plans for extensive multi-storey terminals, guest rooms, parking for over 300 vehicles, and commercial spaces requiring the felling of 200-plus trees. Local groups, including the Joint Action Committee (JAC), report that a seasonal water source behind the site has already dried up since tree clearing commenced.
-                        </p>
-                    </div>
+        <!-- Card 4: Representation & Questions -->
+        <article class="dir-card">
+          <div>
+            <span class="dir-tag emerald">Public Consultation & Legal Record</span>
+            <h3>📜 Formal Citizen Representation</h3>
+            <p>
+              Complete evidentiary submission and unanswered technical questions placed on record during public consultations regarding traffic gridlock, drinking water security, and Sixth Schedule jurisdiction.
+            </p>
+          </div>
+          <a href="questions.html" class="dir-btn">View Representation →</a>
+        </article>
 
-                    <div class="space-y-3 pt-4">
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-rose-700 dark:text-rose-400 flex items-center space-x-2">
-                            <span>🏛️ Political Fractures and a City at a Crossroads</span>
-                        </h3>
-                        <p>
-                            The project has triggered institutional friction. The Khasi Hills Autonomous District Council (KHADC) sealed a construction site over missing trading licences, drawing a police FIR from the state Tourism Department in response. Meanwhile, shifting political alliances have pitted former conservation petitioners against active community protesters.
-                        </p>
-                        <p>
-                            Despite mounting public pushback and acute seasonal water scarcity in Shillong, the government maintains that all clearances are valid, leaving the future of the capital's primary watershed hanging in the balance.
-                        </p>
-                    </div>
+      </div>
+    </section>
 
-                    <!-- Conclusion Section -->
-                    <div class="space-y-4 pt-6 mt-6 border-t border-slate-200 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-950/20 p-6 rounded-xl border-l-4 border-amber-500">
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300 flex items-center space-x-2">
-                            <span>🎯 Conclusion: The Unfulfilled Court Order</span>
-                        </h3>
-                        <p class="leading-relaxed">
-                            The real issue with the government isn’t the new "Expert Committees". It’s a 5 year old court order left unfulfilled deliberately.
-                        </p>
-                        <p class="leading-relaxed">
-                            The recent assurances from State leaders that government departments have already conducted "detailed surveys and research" for the Shillong Peak Ropeway Project hides both the scientific reality of watershed ecology and the central legal issue at stake.
-                        </p>
-                        <p class="leading-relaxed">
-                            Conducting a genuine environmental baseline study for a fragile mountain watershed like Lum Shyllong which feeds nine primary drinking water sources for Shillong city and the Umiam reservoir cannot be reduced to surface-level engineering checks, tower-distance measurements, or rapid donor checklists. True ecological science requires multi-year hydrological monitoring, sub-surface aquifer mapping, and independent, peer-reviewed research on how felling over 540 trees and constructing multi-storey commercial infrastructure will permanently alter groundwater recharge.
-                        </p>
-                        <p class="leading-relaxed">
-                            More importantly, the government’s sudden push to form post-construction "expert committees" is a distraction from a far more fundamental question.
-                        </p>
-                        <p class="font-bold text-slate-900 dark:text-white">
-                            Why has the State Government suppressed and left unfulfilled the July 13, 2021 judgment of the National Green Tribunal (NGT)?
-                        </p>
-                        <p class="leading-relaxed">
-                            In OA 47/2017 and OA 93/2017, the NGT Eastern Zone Bench explicitly recognized the north-facing slopes of Shillong Peak as a critical carbon sink, a rare botanical gene pool, and the primary drinking water lifeline for Shillong.
-                        </p>
-                        <p class="leading-relaxed">
-                            The Tribunal directed the Forest and Environment Department to complete landowner consultations and issue a final decision within four months on notifying the area as a protected catchment zone under the Meghalaya Protection of Catchment Areas Act, 1990.
-                        </p>
-                        <p class="leading-relaxed">
-                            More than five years later, that statutory notification remains buried in administrative limbo.
-                        </p>
-                        <p class="leading-relaxed">
-                            By refusing to finalize the catchment notification even after enforcing the very same 1990 Act in Ganol and Umiam earlier this year, the government has kept Lum Shyllong in a deliberate legal vacuum.
-                        </p>
-                        <p class="leading-relaxed">
-                            Every clearance the State now cites, whether EIA exemptions or forest diversion approvals, relies on treating this vital watershed as ordinary land rather than a legally protected Critical Catchment Area.
-                        </p>
-                        <p class="leading-relaxed">
-                            The public does not need post-facto committees to study a water source after trees have already been cut and streams have begun drying up.
-                        </p>
-                        <p class="font-bold text-rose-700 dark:text-rose-400">
-                            The government must first obey the law, place all hydrological methodologies in the public domain, and fulfill the 2021 NGT directive to notify and protect Shillong’s last urban water tower before irreversible damage is done.
-                        </p>
-                    </div>
+    <!-- Core Findings Summary Panel -->
+    <section class="alert-panel">
+      <h2>Core Public Interest Findings Across All Four Audit Modules</h2>
+      <p>
+        Cross-referencing Meghalaya State Budget documents (FY 2026-27), New Development Bank (NDB) procurement filings, NGT orders, and KHADC session records establishes four undeniable conclusions:
+      </p>
+      <ul class="alert-list">
+        <li><strong>Zero Recurring Return to Tribal Residents:</strong> All direct ropeway and parking revenues go to servicing the ₹80.89 Cr NDB loan and private operators, while indirect SGST and IMFL liquor excise pool into the State Consolidated Fund with 0% statutory devolution to KHADC or local Dorbars.</li>
+        <li><strong>Forgotten Decongestion Narrative:</strong> Constructing 258 to 305 car parking bays inside narrow Lawsohtun and Madan Laban residential lanes worsens daily neighborhood gridlock, repeating the failed New Shillong Township (NST) model.</li>
+        <li><strong>Threat to Shillong's Water Catchment:</strong> Felling 544 trees and drawing 211.5 KLD of water inside the Lum Shyllong recharge zone jeopardizes natural springs feeding downstream neighborhoods.</li>
+        <li><strong>Unanswered Accountability Question:</strong> The administration has yet to disclose how much of the collected revenue proceeds will be shared back via annual budget allocations specifically to the tribal areas where the ropeway is constructed.</li>
+      </ul>
+    </section>
 
-                    <!-- Verified References Section with Live Links -->
-                    <div class="space-y-6 pt-8 mt-8 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
-                        <h3 class="font-heading text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-                            <span>📚 Verified References &amp; Documentation Archive</span>
-                        </h3>
+    <footer>
+      <div>
+        <strong>Shillong Peak Ropeway Watch • Central Civic Portal</strong><br />
+        Independent Public Documentation on Urban Mobility, Sixth Schedule Rights, Watershed Protection & Fiscal Transparency.
+      </div>
+      <div>
+        <a href="cost_benefit_analysis.html" class="nav-pill">View Tribal Cost-Benefit Analysis →</a>
+      </div>
+    </footer>
 
-                        <div class="space-y-4">
-                            <!-- Ref 1 -->
-                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                                <strong class="font-bold text-emerald-600 dark:text-emerald-400 block">1. National Green Tribunal (Eastern Zone Bench) Judgment</strong>
-                                <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
-                                    <li><strong>Original Court Portal:</strong> Access case filings and orders on the <a href="https://greentribunal.gov.in/" target="_blank" class="text-emerald-500 hover:underline font-semibold">National Green Tribunal Portal</a>.</li>
-                                    <li><strong>Press Report &amp; Detailed Breakdown:</strong> Read <a href="https://highlandpost.com/man-who-went-to-ngt-to-save-lawsohtun-now-defends-ropeway/" target="_blank" class="text-emerald-500 hover:underline font-semibold">Highland Post Coverage</a> examining the legal history and defense of the Lawsohtun catchment zone.</li>
-                                </ul>
-                            </div>
+  </main>
 
-                            <!-- Ref 2 -->
-                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                                <strong class="font-bold text-emerald-600 dark:text-emerald-400 block">2. Meghalaya Institute of Governance (MIG) &amp; Official Project Documentation</strong>
-                                <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
-                                    <li><strong>Original MIG Consultation &amp; ESMP Document (PDF):</strong> View the official <a href="https://migshillong.org/wp-content/uploads/2025/07/13_Construction-of-Shillong-Peak-Ropeway_compressed.pdf" target="_blank" class="text-emerald-500 hover:underline font-semibold">MIG Public Consultation &amp; ESMP Document (PDF)</a> covering consultations and environmental management plans.</li>
-                                    <li><strong>Official Tourism Department Press Release (PDF):</strong> View the <a href="https://meghalaya.gov.in/sites/default/files/press_release/Press_Release_467.pdf" target="_blank" class="text-emerald-500 hover:underline font-semibold">Govt of Meghalaya Press Release (PDF)</a> detailing the RITES DPR, NDB funding, and planned commercial amenities.</li>
-                                    <li><strong>Press Analysis of DPR Buildings:</strong> Read the investigative report in <a href="https://highlandpost.com/ropeway-project-tagged-with-several-big-buildings/" target="_blank" class="text-emerald-500 hover:underline font-semibold">Highland Post</a> regarding multi-storey terminal structures.</li>
-                                </ul>
-                            </div>
+  <script>
+    // Dark / Light Theme Toggle (Synced across all portal pages via srw_theme)
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("srw_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
 
-                            <!-- Ref 3 -->
-                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                                <strong class="font-bold text-emerald-600 dark:text-emerald-400 block">3. Khasi Hills Autonomous District Council (KHADC) Sealing &amp; FIR Reports</strong>
-                                <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
-                                    <li><strong>Site Closure &amp; Police FIR Report:</strong> Read <a href="https://highlandpost.com/govt-vs-khadc-over-shillong-peak-project-fir-filed-after-site-closure/" target="_blank" class="text-emerald-500 hover:underline font-semibold">Highland Post Coverage</a> detailing the Madan Laban site sealing and Tourism Department FIR.</li>
-                                    <li><strong>Lock Breaking &amp; District Magistrate Order:</strong> Read <a href="https://highlandpost.com/jac-stance-remains-firm-govt-breaks-khadc-locks-on-ropeway-site/" target="_blank" class="text-emerald-500 hover:underline font-semibold">Highland Post Coverage</a> covering the order to break KHADC seals and JAC responses.</li>
-                                    <li><strong>Trading Licence Jurisdiction Statement:</strong> Read <a href="https://highlandpost.com/no-licence-no-business-on-shillong-ropeway-dont-confuse-land-with-licence-says-chen/" target="_blank" class="text-emerald-500 hover:underline font-semibold">Highland Post Interview</a> citing KHADC Executive Member Denzil Chen on Section 7A of the Trading by Non-Tribals Regulation.</li>
-                                </ul>
-                            </div>
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("srw_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
 
-                            <!-- Ref 4 -->
-                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                                <strong class="font-bold text-emerald-600 dark:text-emerald-400 block">4. Government Consultations &amp; Ministerial Statements</strong>
-                                <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
-                                    <li><strong>Public Consultation &amp; Technical Safeguards:</strong> Read <a href="https://www.indiatodayne.in/meghalaya/story/meghalaya-government-holds-public-consultation-on-shillong-peak-ropeway-project-1471745-2026-11-05" target="_blank" class="text-emerald-500 hover:underline font-semibold">India Today NE Report</a> covering Tourism Commissioner Cyril V. Diengdoh on funding and European CEN standards.</li>
-                                    <li><strong>Ministerial Stance Against Relocation:</strong> Read <a href="https://theshillongtimes.com/2026/11/06/state-govt-firm-on-ropeway-project/" target="_blank" class="text-emerald-500 hover:underline font-semibold">The Shillong Times Report (Nov 6)</a> on Tourism Minister Paul Lyngdoh refusal to reverse the project.</li>
-                                    <li><strong>Government Defense &amp; Protesters Appeal:</strong> Read <a href="https://theshillongtimes.com/2026/11/07/govt-stands-firm-on-ropeway-as-dc-urges-protesters-to-disperse/" target="_blank" class="text-emerald-500 hover:underline font-semibold">The Shillong Times Report (Nov 7)</a> featuring Deputy Chief Minister Prestone Tynsong and DC appeals.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+    // Font Size Controls
+    let fontScale = 1;
+    document.getElementById("fontInc").addEventListener("click", () => {
+      fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("fontDec").addEventListener("click", () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("fontReset").addEventListener("click", () => {
+      fontScale = 1;
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
 
-        </div>
-    </main>
+    // In-Page Search & Find Next
+    const searchInput = document.getElementById("searchInput");
+    const searchCount = document.getElementById("searchCount");
+    const nextMatchBtn = document.getElementById("nextMatchBtn");
+    let matches = [];
+    let currentMatchIdx = -1;
 
-    <!-- Interactive JavaScript -->
-    <script>
-        // Reading Progress Bar
-        window.onscroll = () => {
-            let winScroll = document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            document.getElementById("progress-bar").style.width = (winScroll / height) * 100 + "%";
-        };
+    function clearHighlights() {
+      document.querySelectorAll("mark.search-hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      matches = [];
+      currentMatchIdx = -1;
+      searchCount.textContent = "0/0";
+    }
 
-        // Font Sizing Logic
-        function adjustFontSize(delta) {
-            const area = document.getElementById('printable-area');
-            area.style.fontSize = delta > 0 ? '105%' : '100%';
+    function highlightMatches(term) {
+      clearHighlights();
+      if (!term || term.trim().length < 2) return;
+      const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+      const walker = document.createTreeWalker(document.getElementById("mainContent"), NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && !["SCRIPT", "STYLE", "SVG", "TEXT"].includes(node.parentNode.tagName) && regex.test(node.nodeValue)) {
+          textNodes.push(node);
         }
+      }
+      textNodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(regex);
+        parts.forEach((part) => {
+          if (part.toLowerCase() === term.toLowerCase()) {
+            const mark = document.createElement("mark");
+            mark.className = "search-hl";
+            mark.textContent = part;
+            frag.appendChild(mark);
+            matches.push(mark);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      if (matches.length > 0) {
+        jumpToMatch(0);
+      }
+    }
 
-        // Print Article Only Function for PDF Export
-        function printArticleOnly() {
-            window.print();
-        }
+    function jumpToMatch(idx) {
+      if (matches.length === 0) return;
+      matches.forEach((m) => m.classList.remove("current-hl"));
+      currentMatchIdx = (idx + matches.length) % matches.length;
+      const target = matches[currentMatchIdx];
+      target.classList.add("current-hl");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      searchCount.textContent = `${currentMatchIdx + 1}/${matches.length}`;
+    }
 
-        // Theme & Mobile Menu Toggles
-        document.getElementById('themeToggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-        const mobileThemeToggle = document.getElementById('themeToggleMobile');
-        if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+    searchInput.addEventListener("input", (e) => highlightMatches(e.target.value));
+    nextMatchBtn.addEventListener("click", () => jumpToMatch(currentMatchIdx + 1));
 
-        // Search & Find Next Logic
-        const searchInput = document.getElementById('searchInput');
-        const searchInputMobile = document.getElementById('searchInputMobile');
-        const clearSearchBtn = document.getElementById('clearSearch');
-        const findNextBtn = document.getElementById('findNextBtn');
-        const findNextBtnMobile = document.getElementById('findNextBtnMobile');
-        const matchCount = document.getElementById('matchCount');
-        const matchCountMobile = document.getElementById('matchCountMobile');
-
-        let currentMatchIndex = -1;
-        let matches = [];
-
-        function handleSearch(e) {
-            const query = e.target.value.trim().toLowerCase();
-            const contentArea = document.getElementById('printable-area');
-            
-            if (e.target === searchInput && searchInputMobile) searchInputMobile.value = e.target.value;
-            if (e.target === searchInputMobile && searchInput) searchInput.value = e.target.value;
-
-            if (query.length > 0) {
-                clearSearchBtn.classList.remove('hidden');
-            } else {
-                clearSearchBtn.classList.add('hidden');
-                resetSearchState();
-            }
-
-            removeHighlights(contentArea);
-            if (query.length >= 2) {
-                highlightText(contentArea, query);
-                matches = contentArea.querySelectorAll('mark.highlight');
-                if (matches.length > 0) {
-                    currentMatchIndex = 0;
-                    updateCurrentMatch();
-                    findNextBtn.removeAttribute('disabled');
-                } else {
-                    currentMatchIndex = -1;
-                    updateCounter();
-                    findNextBtn.setAttribute('disabled', 'true');
-                }
-            } else {
-                resetSearchState();
-            }
-        }
-
-        function highlightText(element, query) {
-            const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-            
-            function traverse(node) {
-                if (node.nodeType === 3) {
-                    const match = node.nodeValue.match(regex);
-                    if (match) {
-                        const span = document.createElement('span');
-                        span.innerHTML = node.nodeValue.replace(regex, '<mark class="highlight">$1</mark>');
-                        node.parentNode.replaceChild(span, node);
-                    }
-                } else if (node.nodeType === 1 && node.childNodes && !['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.tagName)) {
-                    for (let i = 0; i < node.childNodes.length; i++) {
-                        traverse(node.childNodes[i]);
-                    }
-                }
-            }
-            traverse(element);
-        }
-
-        function removeHighlights(element) {
-            const marks = element.querySelectorAll('mark.highlight');
-            marks.forEach(mark => {
-                const parent = mark.parentNode;
-                parent.replaceChild(document.createTextNode(mark.textContent), mark);
-                parent.normalize();
-            });
-        }
-
-        function findNext() {
-            if (matches.length === 0) return;
-            matches[currentMatchIndex].classList.remove('current');
-            currentMatchIndex = (currentMatchIndex + 1) % matches.length;
-            updateCurrentMatch();
-        }
-
-        function updateCurrentMatch() {
-            matches.forEach(m => m.classList.remove('current'));
-            const activeMatch = matches[currentMatchIndex];
-            activeMatch.classList.add('current');
-            activeMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            updateCounter();
-        }
-
-        function updateCounter() {
-            const countText = matches.length > 0 ? `${currentMatchIndex + 1}/${matches.length}` : '0/0';
-            matchCount.innerText = countText;
-            if (matchCountMobile) matchCountMobile.innerText = countText;
-        }
-
-        function resetSearchState() {
-            removeHighlights(document.getElementById('printable-area'));
-            matches = [];
-            currentMatchIndex = -1;
-            matchCount.innerText = '0/0';
-            if (matchCountMobile) matchCountMobile.innerText = '0/0';
-            findNextBtn.setAttribute('disabled', 'true');
-        }
-
-        if (searchInput) searchInput.addEventListener('input', handleSearch);
-        if (searchInputMobile) searchInputMobile.addEventListener('input', handleSearch);
-        
-        if (searchInput) {
-            searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') findNext(); });
-        }
-
-        if (findNextBtn) findNextBtn.addEventListener('click', findNext);
-        if (findNextBtnMobile) findNextBtnMobile.addEventListener('click', findNext);
-
-        if (clearSearchBtn) {
-            clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                if (searchInputMobile) searchInputMobile.value = '';
-                clearSearchBtn.classList.add('hidden');
-                resetSearchState();
-            });
-        }
-    </script>
+    // Copy Portal Summary Text
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const text = document.getElementById("mainContent").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => (btn.textContent = "📋 Copy"), 2000);
+      });
+    });
+  </script>
 </body>
 </html>
