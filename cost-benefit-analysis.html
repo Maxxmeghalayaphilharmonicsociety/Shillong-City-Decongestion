@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribal Cost-Benefit & Fiscal Flow Analysis | Shillong Peak Ropeway Watch</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-alt: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #2d3b55;
+      --accent-emerald: #10b981;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+      --accent-crimson: #ef4444;
+      --accent-crimson-bg: rgba(239, 68, 68, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-blue: #3b82f6;
+      --accent-blue-bg: rgba(59, 130, 246, 0.14);
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-scale: 1;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+      --accent-crimson: #dc2626;
+      --accent-crimson-bg: rgba(220, 38, 38, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.1);
+      --accent-blue: #2563eb;
+      --accent-blue-bg: rgba(37, 99, 235, 0.1);
+      --accent-purple: #9333ea;
+      --accent-cyan: #0891b2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Civic Portal Utility Bar */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .utility-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .nav-pill.active {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      padding: 0.2rem 0.4rem;
+      width: 145px;
+      outline: none;
+    }
+
+    .search-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0 0.35rem;
+      white-space: nowrap;
+    }
+
+    .btn-tool {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.32rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #ffffff;
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      color: #ffffff;
+    }
+
+    mark.search-hl {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    mark.search-hl.current-hl {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Container & Hero */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-emerald);
+      border-radius: 12px;
+      padding: 1.85rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .badge-emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .badge-crimson {
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+      border: 1px solid var(--accent-crimson);
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    .hero-header h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 960px;
+      margin-bottom: 1rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.85rem;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .kpi-card.crimson::before { background: var(--accent-crimson); }
+    .kpi-card.amber::before { background: var(--accent-amber); }
+    .kpi-card.blue::before { background: var(--accent-blue); }
+    .kpi-card.emerald::before { background: var(--accent-emerald); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-card.crimson .kpi-value { color: var(--accent-crimson); }
+    .kpi-card.amber .kpi-value { color: var(--accent-amber); }
+    .kpi-card.blue .kpi-value { color: var(--accent-blue); }
+    .kpi-card.emerald .kpi-value { color: var(--accent-emerald); }
+
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Containers */
+    .section-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.65rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.85rem;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-emerald);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Pie Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .chart-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .pie-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.5rem 0 1rem;
+      position: relative;
+    }
+
+    .pie-svg {
+      width: 220px;
+      height: 220px;
+      overflow: visible;
+    }
+
+    .pie-slice {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      transform-origin: 110px 110px;
+    }
+
+    .pie-slice:hover {
+      transform: scale(1.05);
+      opacity: 0.92;
+    }
+
+    .legend-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.83rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.32rem 0.45rem;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--border-color);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    /* Interactive Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      max-width: 280px;
+      display: none;
+    }
+
+    /* Flowchart Wrapper */
+    .flowchart-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .flowchart-svg {
+      width: 100%;
+      min-width: 860px;
+      height: auto;
+      display: block;
+    }
+
+    .callout-banner {
+      background: var(--accent-crimson-bg);
+      border: 1px solid var(--accent-crimson);
+      border-left: 5px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-top: 1rem;
+    }
+
+    .callout-banner.emerald {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      border-left-color: var(--accent-emerald);
+    }
+
+    /* Balance Sheet Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-loss {
+      display: inline-block;
+      background: var(--accent-crimson-bg);
+      color: var(--accent-crimson);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .tag-gain {
+      display: inline-block;
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .utility-bar { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .hero-header, .section-block, .kpi-card, .chart-card, .flowchart-container {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        break-inside: avoid;
+      }
+      .flowchart-svg { min-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tooltip" class="chart-tooltip"></div>
+
+  <!-- Sticky Navigation & Accessibility Bar -->
+  <header class="utility-bar">
+    <div class="utility-inner">
+      <nav class="portal-nav" aria-label="Portal Navigation">
+        <a href="index.html" class="nav-pill">🏠 Home</a>
+        <a href="audit_reports.html" class="nav-pill">📊 Forensic Audit</a>
+        <a href="administrative_irregularities.html" class="nav-pill">⚖️ Irregularities</a>
+        <a href="questions.html" class="nav-pill">📜 Representation</a>
+        <a href="cost_benefit_analysis.html" class="nav-pill active">💰 Tribal Cost-Benefit</a>
+      </nav>
+
+      <div class="controls-group">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search analysis..." aria-label="Search page text" />
+          <span class="search-count" id="searchCount">0/0</span>
+          <button class="btn-tool" id="nextMatchBtn" title="Next match">Next ▾</button>
+        </div>
+        <button class="btn-tool" id="fontDec" title="Decrease font size">A-</button>
+        <button class="btn-tool" id="fontReset" title="Reset font size">A</button>
+        <button class="btn-tool" id="fontInc" title="Increase font size">A+</button>
+        <button class="btn-tool" id="themeToggle" title="Toggle Light/Dark theme">☀️ Light</button>
+        <button class="btn-tool" id="copyBtn" title="Copy report summary">📋 Copy</button>
+        <button class="btn-tool btn-primary" onclick="window.print()" title="Print or Save as PDF">🖨️ Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+
+    <!-- Hero Banner -->
+    <section class="hero-header">
+      <div class="badge-row">
+        <span class="badge badge-emerald">Shillong Peak Ropeway Watch • Civic Fiscal Audit</span>
+        <span class="badge badge-crimson">0% Statutory Revenue Return to Tribal Councils</span>
+        <span class="badge badge-amber">FY 2026-27 Budget & Sixth Schedule Analysis</span>
+      </div>
+      <h1>Tribal Cost-Benefit & Fiscal Flow Analysis: Who Profits and Who Pays for the ₹151 Crore Ropeway?</h1>
+      <p class="hero-subtitle">
+        An empirical assessment of the Lawsohtun to Lum Shyllong Ropeway Project examining how tourism tariffs, SGST, and IMFL liquor excise consolidate into the State Treasury, why Sixth Schedule rules block direct devolution to KHADC and local Dorbars, and how permanent water and traffic costs fall onto tribal residents.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Corridor:</strong> Lawsohtun / Madan Laban to Lum Shyllong (913 m)</span>
+        <span><strong>Outlay:</strong> ₹151.00 Crore (₹80.89 Cr NDB Loan + ₹70.11 Cr PM-DevINE)</span>
+        <span><strong>Fiscal Baseline:</strong> Meghalaya State Budget & KHADC Budget (FY 2026-27)</span>
+      </div>
+    </section>
+
+    <!-- 4 Key Metric Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total Project Outlay</div>
+        <div class="kpi-value">₹151.00 Cr</div>
+        <div class="kpi-desc">53.6% NDB sovereign debt (₹80.89 Cr) plus 46.4% PM-DevINE central grant (₹70.11 Cr).</div>
+      </div>
+
+      <div class="kpi-card amber">
+        <div class="kpi-label">Direct Dorbar Share</div>
+        <div class="kpi-value">1.99% (₹3 Cr)</div>
+        <div class="kpi-desc">One-time lease/compensation to Riat Laban Dorbar. Zero perpetual ticket or liquor royalty.</div>
+      </div>
+
+      <div class="kpi-card crimson">
+        <div class="kpi-label">KHADC / Local Budget Return</div>
+        <div class="kpi-value">0.00%</div>
+        <div class="kpi-desc">Zero statutory share of State Excise (₹731 Cr) or SGST (₹2,351 Cr) flows back via KHADC.</div>
+      </div>
+
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Local Ecological Cost</div>
+        <div class="kpi-value">211.5 KLD</div>
+        <div class="kpi-desc">Daily water extraction and 544 mature trees felled inside Shillong's primary spring recharge zone.</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Three Colourful Interactive Pie Charts -->
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-kicker">Part I • Visual Fiscal Breakdown</div>
+        <h2>Where the Money Goes vs. What Tribal Residents Receive</h2>
+        <p>Hover over any slice or legend item to inspect exact rupee allocations across project capital, Meghalaya's FY 2026-27 treasury receipts, and 10-year projected value capture.</p>
+      </div>
+
+      <div class="charts-grid">
+
+        <!-- Pie Chart 1: Capital Outlay -->
+        <div class="chart-card">
+          <div>
+            <div class="chart-title">1. ₹151 Crore Capital Outlay Allocation</div>
+            <div class="chart-subtitle">Contract & engineering spend vs. direct tribal community share</div>
+            <div class="pie-wrapper">
+              <svg id="pieChart1" class="pie-svg" viewBox="0 0 220 220"></svg>
+            </div>
+          </div>
+          <ul class="legend-list" id="legend1"></ul>
+        </div>
+
+        <!-- Pie Chart 2: Meghalaya Own Tax Consolidation -->
+        <div class="chart-card">
+          <div>
+            <div class="chart-title">2. State Own-Tax Pool (FY 2026-27: ₹4,720 Cr)</div>
+            <div class="chart-subtitle">Tourism SGST & IMFL liquor excise merge into State Treasury</div>
+            <div class="pie-wrapper">
+              <svg id="pieChart2" class="pie-svg" viewBox="0 0 220 220"></svg>
+            </div>
+          </div>
+          <ul class="legend-list" id="legend2"></ul>
+        </div>
+
+        <!-- Pie Chart 3: 10-Year Value Capture -->
+        <div class="chart-card">
+          <div>
+            <div class="chart-title">3. 10-Year Ropeway & Liquor Value Capture</div>
+            <div class="chart-subtitle">Projected ₹220 Cr gross circulation vs. local catchment return</div>
+            <div class="pie-wrapper">
+              <svg id="pieChart3" class="pie-svg" viewBox="0 0 220 220"></svg>
+            </div>
+          </div>
+          <ul class="legend-list" id="legend3"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: Flowchart 1 - How Funds Flow and Where They Stop -->
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-kicker">Part II • The Fiscal Plumbing</div>
+        <h2>Flowchart 1: How Tourism & Liquor Revenues Flow and Where They Stop</h2>
+        <p>Tracing every rupee generated at Lum Shyllong through Meghalaya's Consolidated Fund (FY 2026-27) and the Sixth Schedule constitutional bottleneck at KHADC.</p>
+      </div>
+
+      <div class="flowchart-container">
+        <svg class="flowchart-svg" viewBox="0 0 1120 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6" />
+            </marker>
+            <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+            </marker>
+            <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+            </marker>
+            <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
+            </marker>
+          </defs>
+
+          <!-- Background Stage Columns -->
+          <rect x="10" y="10" width="250" height="515" rx="10" fill="#1e293b" stroke="#334155" />
+          <text x="135" y="36" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">STAGE 1: LOCAL EXTRACTION</text>
+
+          <rect x="285" y="10" width="260" height="515" rx="10" fill="#1e293b" stroke="#334155" />
+          <text x="415" y="36" fill="#fbbf24" font-size="13" font-weight="800" text-anchor="middle">STAGE 2: TREASURY POOLING</text>
+
+          <rect x="570" y="10" width="265" height="515" rx="10" fill="#1e293b" stroke="#334155" />
+          <text x="702" y="36" fill="#f87171" font-size="13" font-weight="800" text-anchor="middle">STAGE 3: BUDGET & LEGAL STOP</text>
+
+          <rect x="860" y="10" width="250" height="515" rx="10" fill="#1e293b" stroke="#334155" />
+          <text x="985" y="36" fill="#34d399" font-size="13" font-weight="800" text-anchor="middle">STAGE 4: TRIBAL REALITY</text>
+
+          <!-- Stage 1 Nodes -->
+          <rect x="28" y="65" width="214" height="95" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2" />
+          <text x="135" y="90" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Ropeway Ticket & Parking</text>
+          <text x="135" y="110" fill="#94a3b8" font-size="11" text-anchor="middle">MRDA & Private Concessionaire</text>
+          <text x="135" y="128" fill="#60a5fa" font-size="11" font-weight="700" text-anchor="middle">305 Car Bays + Gondola Fares</text>
+          <text x="135" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">No catchment escrow account</text>
+
+          <rect x="28" y="195" width="214" height="100" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="2" />
+          <text x="135" y="220" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">IMFL Liquor & Bar Sales</text>
+          <text x="135" y="240" fill="#94a3b8" font-size="11" text-anchor="middle">Excise Duty, Bottling & License Fees</text>
+          <text x="135" y="258" fill="#c084fc" font-size="11" font-weight="700" text-anchor="middle">Exclusive State List Receipt</text>
+          <text x="135" y="276" fill="#94a3b8" font-size="10.5" text-anchor="middle">Statewide Excise: ₹731 Cr (FY26-27)</text>
+
+          <rect x="28" y="330" width="214" height="95" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+          <text x="135" y="355" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Tourism & Retail SGST</text>
+          <text x="135" y="375" fill="#94a3b8" font-size="11" text-anchor="middle">Hospitality, Terminal Shops & Stalls</text>
+          <text x="135" y="393" fill="#22d3ee" font-size="11" font-weight="700" text-anchor="middle">Statewide SGST: ₹2,351 Cr</text>
+          <text x="135" y="411" fill="#94a3b8" font-size="10.5" text-anchor="middle">Geographic origin erased on filing</text>
+
+          <!-- Arrows Stage 1 -> Stage 2 -->
+          <line x1="242" y1="112" x2="298" y2="175" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+          <line x1="242" y1="245" x2="298" y2="245" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+          <line x1="242" y1="377" x2="298" y2="305" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+
+          <!-- Stage 2 Nodes -->
+          <rect x="303" y="135" width="224" height="190" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5" />
+          <text x="415" y="164" fill="#fbbf24" font-size="14" font-weight="800" text-anchor="middle">Consolidated Fund of</text>
+          <text x="415" y="182" fill="#fbbf24" font-size="14" font-weight="800" text-anchor="middle">Meghalaya (FY 2026-27)</text>
+          <line x1="320" y1="195" x2="510" y2="195" stroke="#334155" />
+          <text x="415" y="216" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Total Revenue Receipts: ₹26,583 Cr</text>
+          <text x="415" y="236" fill="#cbd5e1" font-size="11" text-anchor="middle">• Central Transfers: ₹21,229 Cr (80%)</text>
+          <text x="415" y="254" fill="#cbd5e1" font-size="11" text-anchor="middle">• State Own Tax: ₹4,720 Cr (18%)</text>
+          <text x="415" y="272" fill="#cbd5e1" font-size="11" text-anchor="middle">• Own Non-Tax: ₹634 Cr (2%)</text>
+          <text x="415" y="302" fill="#fca5a5" font-size="10.5" font-weight="700" text-anchor="middle">All local receipts merge into one pool</text>
+
+          <rect x="303" y="365" width="224" height="120" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+          <text x="415" y="390" fill="#f8fafc" font-size="12.5" font-weight="700" text-anchor="middle">First-Claim State Absorption</text>
+          <text x="415" y="410" fill="#cbd5e1" font-size="11" text-anchor="middle">• 74.5% Committed Revenue Spend</text>
+          <text x="415" y="427" fill="#cbd5e1" font-size="11" text-anchor="middle">  (Salaries, Pensions, ₹1,540 Cr Interest)</text>
+          <text x="415" y="446" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">• NDB ₹80.89 Cr Loan Repayment</text>
+          <text x="415" y="465" fill="#94a3b8" font-size="10.5" text-anchor="middle">Consumes surplus before devolution</text>
+
+          <line x1="415" y1="325" x2="415" y2="360" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)" />
+
+          <!-- Arrows Stage 2 -> Stage 3 -->
+          <line x1="527" y1="190" x2="583" y2="155" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowRed)" />
+          <line x1="527" y1="270" x2="583" y2="345" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+          <!-- Stage 3 Nodes: THE STOP WALL -->
+          <rect x="588" y="65" width="230" height="185" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2.5" />
+          <text x="703" y="92" fill="#fca5a5" font-size="13.5" font-weight="800" text-anchor="middle">⛔ HARD LEGAL STOP</text>
+          <text x="703" y="112" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Sixth Schedule Para 9 & 8(3)</text>
+          <line x1="605" y1="122" x2="800" y2="122" stroke="#991b1b" />
+          <text x="703" y="142" fill="#fecaca" font-size="11" text-anchor="middle">ADCs only share royalties from</text>
+          <text x="703" y="158" fill="#fecaca" font-size="11" text-anchor="middle">minerals & major forest produce.</text>
+          <text x="703" y="182" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">• 0% of IMFL Liquor Excise</text>
+          <text x="703" y="200" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">• 0% of Tourism / Ticket SGST</text>
+          <text x="703" y="218" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">• 0% of MRDA Ticket Tariffs</text>
+          <text x="703" y="238" fill="#fca5a5" font-size="10.5" text-anchor="middle">Blocked from entering KHADC</text>
+
+          <!-- Stage 3 Lower Node: Limited Finance Commission Grant -->
+          <rect x="588" y="290" width="230" height="195" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+          <text x="703" y="316" fill="#34d399" font-size="13" font-weight="800" text-anchor="middle">Separate Finance Comm. Track</text>
+          <text x="703" y="336" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">KHADC FY 2026-27 Budget: ₹214.6 Cr</text>
+          <line x1="605" y1="346" x2="800" y2="346" stroke="#334155" />
+          <text x="703" y="366" fill="#cbd5e1" font-size="11" text-anchor="middle">• RLB Grant Share: ~₹85.50 Cr</text>
+          <text x="703" y="384" fill="#cbd5e1" font-size="11" text-anchor="middle">• Council ran ₹16.92 Lakh deficit</text>
+          <text x="703" y="402" fill="#cbd5e1" font-size="11" text-anchor="middle">• Fixed formula unrelated to</text>
+          <text x="703" y="418" fill="#cbd5e1" font-size="11" text-anchor="middle">  ropeway or liquor sales</text>
+          <text x="703" y="444" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">Divided across 1,500+ villages</text>
+          <text x="703" y="462" fill="#94a3b8" font-size="10.5" text-anchor="middle">across 5 Khasi Hills districts</text>
+
+          <!-- Arrows Stage 3 -> Stage 4 -->
+          <line x1="818" y1="155" x2="872" y2="155" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,4" />
+          <text x="845" y="145" fill="#ef4444" font-size="14" font-weight="900" text-anchor="middle">✕</text>
+
+          <line x1="818" y1="385" x2="872" y2="365" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+          <!-- Stage 4 Nodes -->
+          <rect x="876" y="75" width="218" height="150" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="2" />
+          <text x="985" y="102" fill="#f87171" font-size="13" font-weight="800" text-anchor="middle">Direct Ropeway & Liquor</text>
+          <text x="985" y="120" fill="#f87171" font-size="13" font-weight="800" text-anchor="middle">Devolution to Dorbars</text>
+          <text x="985" y="154" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle">₹0 / Year</text>
+          <text x="985" y="180" fill="#cbd5e1" font-size="11" text-anchor="middle">Zero recurring catchment share</text>
+          <text x="985" y="198" fill="#94a3b8" font-size="10.5" text-anchor="middle">(Only ₹3 Cr one-time lease paid)</text>
+
+          <rect x="876" y="265" width="218" height="220" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+          <text x="985" y="292" fill="#fbbf24" font-size="13" font-weight="800" text-anchor="middle">Lawsohtun & Madan Laban</text>
+          <text x="985" y="310" fill="#fbbf24" font-size="13" font-weight="800" text-anchor="middle">Net Fiscal Reality</text>
+          <line x1="892" y1="322" x2="1078" y2="322" stroke="#334155" />
+          <text x="985" y="344" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Baseline KHADC Scheme Grant:</text>
+          <text x="985" y="362" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">~₹15 - ₹40 Lakh / Year</text>
+          <text x="985" y="382" fill="#94a3b8" font-size="10.5" text-anchor="middle">(Unchanged whether ropeway runs</text>
+          <text x="985" y="397" fill="#94a3b8" font-size="10.5" text-anchor="middle">at 100% profit or 0% capacity)</text>
+          <text x="985" y="426" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">Local Household Water Cost:</text>
+          <text x="985" y="446" fill="#ef4444" font-size="12" font-weight="800" text-anchor="middle">-₹24,000 to -₹54,000 / Yr</text>
+          <text x="985" y="465" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Private water tankers when springs dry</text>
+        </svg>
+      </div>
+
+      <div class="callout-banner">
+        <strong>Core Structural Takeaway:</strong> Because IMFL excise duties (₹731 crore statewide) and tourism SGST (₹2,351 crore statewide) are legally non-shareable State revenues under the Sixth Schedule, increasing liquor and ticket sales at Shillong Peak generates <strong>zero incremental budget allocation</strong> for KHADC or the Dorbars of Lawsohtun and Madan Laban.
+      </div>
+    </section>
+
+    <!-- Section 3: Flowchart 2 - Asymmetric Cost-Benefit Loop -->
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-kicker">Part III • Asymmetric Risk & Value Transfer</div>
+        <h2>Flowchart 2: Upward Profit Extraction vs. Downward Community Burden</h2>
+        <p>Comparing who captures the commercial upside against who absorbs the hydrological, transport, and social externalities.</p>
+      </div>
+
+      <div class="flowchart-container">
+        <svg class="flowchart-svg" viewBox="0 0 1120 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Box: Project Catalyst -->
+          <rect x="20" y="95" width="240" height="190" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="140" y="128" fill="#38bdf8" font-size="14" font-weight="800" text-anchor="middle">Lum Shyllong Project</text>
+          <text x="140" y="148" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">₹151 Crore Infrastructure</text>
+          <line x1="40" y1="162" x2="240" y2="162" stroke="#334155" />
+          <text x="140" y="185" fill="#cbd5e1" font-size="11.5" text-anchor="middle">• 913 m POMA Gondola Line</text>
+          <text x="140" y="205" fill="#cbd5e1" font-size="11.5" text-anchor="middle">• G+4 & G+3 Concrete Terminals</text>
+          <text x="140" y="225" fill="#cbd5e1" font-size="11.5" text-anchor="middle">• 305-Car Parking Hub</text>
+          <text x="140" y="245" fill="#cbd5e1" font-size="11.5" text-anchor="middle">• IMFL & Hospitality Concessions</text>
+
+          <!-- Top Track: Upward Financial Extraction -->
+          <path d="M 260 140 C 330 70, 410 65, 480 65" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+          <rect x="485" y="20" width="290" height="125" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+          <text x="630" y="46" fill="#6ee7b7" font-size="13" font-weight="800" text-anchor="middle">UPWARD FINANCIAL CAPTURE</text>
+          <text x="630" y="68" fill="#ffffff" font-size="11.5" text-anchor="middle">1. Private Operator: Ticket & retail margin</text>
+          <text x="630" y="88" fill="#ffffff" font-size="11.5" text-anchor="middle">2. NDB / Lenders: Loan & interest recovery</text>
+          <text x="630" y="108" fill="#ffffff" font-size="11.5" text-anchor="middle">3. State Treasury: SGST & IMFL Excise</text>
+          <text x="630" y="128" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">95%+ of financial value exits locality</text>
+
+          <line x1="775" y1="82" x2="835" y2="82" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+          <rect x="840" y="25" width="255" height="115" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+          <text x="967" y="54" fill="#34d399" font-size="12.5" font-weight="800" text-anchor="middle">Tribal Dividend Outcome</text>
+          <text x="967" y="78" fill="#f8fafc" font-size="11.5" text-anchor="middle">• ₹3 Cr one-time Dorbar payment</text>
+          <text x="967" y="98" fill="#f8fafc" font-size="11.5" text-anchor="middle">• Low-wage seasonal vendor/guard jobs</text>
+          <text x="967" y="118" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">• ₹0 recurring KHADC development share</text>
+
+          <!-- Bottom Track: Downward Ecological & Civic Burden -->
+          <path d="M 260 240 C 330 310, 410 315, 480 315" fill="none" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowRed)" />
+          <rect x="485" y="230" width="290" height="130" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+          <text x="630" y="256" fill="#fca5a5" font-size="13" font-weight="800" text-anchor="middle">DOWNWARD LOCALIZED COSTS</text>
+          <text x="630" y="278" fill="#ffffff" font-size="11.5" text-anchor="middle">1. Hydrology: 211.5 KLD draw + 544 trees cut</text>
+          <text x="630" y="298" fill="#ffffff" font-size="11.5" text-anchor="middle">2. Traffic: 305 parking bays on narrow lanes</text>
+          <text x="630" y="318" fill="#ffffff" font-size="11.5" text-anchor="middle">3. Livelihood Shift: Local taxi trips displaced</text>
+          <text x="630" y="340" fill="#fecaca" font-size="11" font-weight="700" text-anchor="middle">100% of external costs stay in Lawsohtun</text>
+
+          <line x1="775" y1="295" x2="835" y2="295" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowRed)" />
+          <rect x="840" y="235" width="255" height="120" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="2" />
+          <text x="967" y="264" fill="#f87171" font-size="12.5" font-weight="800" text-anchor="middle">Tribal Household Impact</text>
+          <text x="967" y="288" fill="#f8fafc" font-size="11.5" text-anchor="middle">• Dry-season water tanker expenses</text>
+          <text x="967" y="308" fill="#f8fafc" font-size="11.5" text-anchor="middle">• Daily gridlock & emergency delays</text>
+          <text x="967" y="328" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">• Erosion of Sixth Schedule authority</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 4: Quantified 10-Year Cost-Benefit Table -->
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-kicker">Part IV • Comprehensive Balance Sheet</div>
+        <h2>10-Year Cost-Benefit Matrix for Local Tribal Residents</h2>
+        <p>Evaluating official project promises against verified budgetary mechanics and ecological baselines.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">Dimension</th>
+              <th style="width: 28%;">Official State Projection</th>
+              <th style="width: 34%;">Empirical & Budgetary Reality</th>
+              <th style="width: 16%;">Net Tribal Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Land & Community Compensation</strong></td>
+              <td>Lease and community settlement with traditional Dorbar leadership.</td>
+              <td>₹3.00 crore one-time payment to Riat Laban Dorbar Pyllun (1.99% of ₹151 Cr outlay). No perpetual revenue-sharing clause or equity stake.</td>
+              <td><span class="tag-gain">Marginal (One-Time)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Annual Budget Devolution via KHADC</strong></td>
+              <td>Higher tourism and IMFL liquor revenues boost state development capacity.</td>
+              <td>IMFL excise (₹731 Cr) and SGST (₹2,351 Cr) enter the State Consolidated Fund. Sixth Schedule Para 9 gives KHADC 0% statutory share. KHADC's ₹214.6 Cr budget (₹85.5 Cr FC grants) is spread across 1,500+ Khasi Hills localities.</td>
+              <td><span class="tag-loss">Zero Incremental Return</span></td>
+            </tr>
+            <tr>
+              <td><strong>Local Employment & Livelihoods</strong></td>
+              <td>~450 direct and indirect jobs in operations, ticketing, and retail stalls.</td>
+              <td>Specialized POMA gondola engineering jobs go to external contractors; terminal retail concessions compete with local stalls; local tourist taxis lose uphill peak trips.</td>
+              <td><span class="tag-gain">Mixed / Low Net Gain</span></td>
+            </tr>
+            <tr>
+              <td><strong>Drinking Water & Spring Recharge</strong></td>
+              <td>Minimal impact claimed based on 0.2% mid-line tower footprint.</td>
+              <td>211.5 KLD (211,500 litres/day) planned extraction plus 544 trees felled in Lum Shyllong recharge zone. Forces residents onto private water tankers (₹2,000 to ₹4,500/month per household).</td>
+              <td><span class="tag-loss">Severe Direct Loss</span></td>
+            </tr>
+            <tr>
+              <td><strong>Urban Traffic & Mobility</strong></td>
+              <td>Decongests Shillong Peak road and cuts vehicle emissions.</td>
+              <td>Adds 258 to 305 car parking bays inside Lawsohtun residential lanes without widening feeder roads, funneling peak tourist gridlock directly into tribal neighborhoods.</td>
+              <td><span class="tag-loss">High Daily Cost</span></td>
+            </tr>
+            <tr>
+              <td><strong>Liquor Sales & Customary Governance</strong></td>
+              <td>Boosts state excise receipts and hospitality footfall.</td>
+              <td>Expands commercial alcohol availability near sacred Khasi heritage grounds (<em>Lei Shyllong</em>) while bypassing KHADC trading license norms (triggering the Oct 27, 2026 KHADC halt order).</td>
+              <td><span class="tag-loss">High Social & Legal Cost</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-banner emerald" style="margin-top: 1.5rem;">
+        <strong>Policy Benchmark for Equitable Tribal Development:</strong> For a tourism project on Sixth Schedule land to yield a positive net return for local residents, law and contract must establish: (1) a <strong>statutory per-ticket Catchment & Community Cess</strong> deposited directly into a joint KHADC-Dorbar escrow outside the State Consolidated Fund, (2) a <strong>ban on IMFL retail/bar licensing</strong> inside the Lum Shyllong watershed, and (3) a <strong>zero-groundwater-extraction mandate</strong> verified by independent hydrogeologists.
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Shillong Peak Ropeway Watch • Central Civic Portal</strong><br />
+        Data Sources: Meghalaya State Budget Documents (FY 2026-27), PRS Legislative Research, KHADC Budget Session Records (June 2026), MIG Public Consultation Report & NDB Procurement Filings.
+      </div>
+      <div>
+        <a href="index.html" class="nav-pill">Return to Main Portal →</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Chart Datasets
+    const chartData1 = [
+      { label: "Ropeway Hardware & Civil Works", value: 128.43, pct: "85.0%", color: "#3b82f6", note: "Gondola system, towers, G+4/G+3 terminals & 305 parking bays" },
+      { label: "Implied Consultancy & Overheads", value: 19.57, pct: "13.0%", color: "#f59e0b", note: "19.5% implied consultancy allocation in project cost sheets" },
+      { label: "One-Time Riat Laban Dorbar Lease", value: 3.00, pct: "1.99%", color: "#10b981", note: "Single non-recurring community land/lease settlement" },
+      { label: "Recurring KHADC Catchment Escrow", value: 0.001, pct: "0.0%", color: "#ef4444", note: "₹0.00 earmarked for ongoing local watershed or Dorbar development" }
+    ];
+
+    const chartData2 = [
+      { label: "State GST (SGST) - Pooled", value: 2351, pct: "49.8%", color: "#06b6d4", note: "₹2,351 Cr statewide; tourism & ticket GST loses geographic origin" },
+      { label: "Sales Tax / VAT - Pooled", value: 1290, pct: "27.3%", color: "#6366f1", note: "₹1,290 Cr statewide fuel & non-GST commercial tax" },
+      { label: "State Excise (IMFL Liquor)", value: 731, pct: "15.5%", color: "#a855f7", note: "₹731 Cr statewide; 0% statutory devolution to Sixth Schedule ADCs" },
+      { label: "Vehicle & Other State Taxes", value: 348, pct: "7.4%", color: "#f59e0b", note: "₹348 Cr retained in Consolidated Fund of Meghalaya" }
+    ];
+
+    const chartData3 = [
+      { label: "Private Concessionaire & Ops", value: 105.6, pct: "48.0%", color: "#3b82f6", note: "Ticket tariffs, parking fees & terminal commercial margins" },
+      { label: "NDB Loan Principal & Interest", value: 57.2, pct: "26.0%", color: "#f59e0b", note: "Servicing the ₹80.89 Cr sovereign loan commitment" },
+      { label: "State Treasury (SGST & Excise)", value: 46.2, pct: "21.0%", color: "#a855f7", note: "Absorbed into general state revenue expenditure (74.5% committed)" },
+      { label: "Local Livelihoods & Amortized Lease", value: 11.0, pct: "5.0%", color: "#10b981", note: "Amortized ₹3 Cr lease + net local stall wages (offset by taxi losses)" },
+      { label: "Earmarked KHADC / Dorbar Fund", value: 0.001, pct: "0.0%", color: "#ef4444", note: "₹0 guaranteed through annual budget devolution" }
+    ];
+
+    const tooltip = document.getElementById("tooltip");
+
+    function renderPieChart(svgId, legendId, data, unitPrefix) {
+      const svg = document.getElementById(svgId);
+      const legend = document.getElementById(legendId);
+      const total = data.reduce((sum, item) => sum + item.value, 0);
+      const cx = 110, cy = 110, r = 92, innerR = 46;
+      let startAngle = -Math.PI / 2;
+
+      data.forEach((item) => {
+        const sliceAngle = (item.value / total) * 2 * Math.PI;
+        const endAngle = startAngle + sliceAngle;
+
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+
+        const ix1 = cx + innerR * Math.cos(endAngle);
+        const iy1 = cy + innerR * Math.sin(endAngle);
+        const ix2 = cx + innerR * Math.cos(startAngle);
+        const iy2 = cy + innerR * Math.sin(startAngle);
+
+        const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+        if (sliceAngle > 0.002) {
+          const pathData = [
+            `M ${x1} ${y1}`,
+            `A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`,
+            `L ${ix1} ${iy1}`,
+            `A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2} ${iy2}`,
+            "Z"
+          ].join(" ");
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", pathData);
+          path.setAttribute("fill", item.color);
+          path.setAttribute("stroke", "#0b1120");
+          path.setAttribute("stroke-width", "2");
+          path.classList.add("pie-slice");
+
+          path.addEventListener("mousemove", (e) => {
+            tooltip.style.display = "block";
+            tooltip.style.left = `${e.clientX + 14}px`;
+            tooltip.style.top = `${e.clientY + 14}px`;
+            const displayVal = item.value < 0.01 ? "₹0 Cr" : `${unitPrefix}${item.value.toLocaleString()} Cr`;
+            tooltip.innerHTML = `<strong>${item.label}</strong><br/>Share: <b>${item.pct}</b> (${displayVal})<br/><span style="color:#cbd5e1;font-size:0.78rem;">${item.note}</span>`;
+          });
+
+          path.addEventListener("mouseleave", () => {
+            tooltip.style.display = "none";
+          });
+
+          svg.appendChild(path);
+        }
+
+        // Legend row
+        const li = document.createElement("li");
+        li.className = "legend-item";
+        const displayVal = item.value < 0.01 ? "₹0 Cr" : `${unitPrefix}${item.value.toLocaleString()} Cr`;
+        li.innerHTML = `
+          <div class="legend-left">
+            <span class="swatch" style="background:${item.color};"></span>
+            <span>${item.label}</span>
+          </div>
+          <span class="legend-val">${item.pct} (${displayVal})</span>
+        `;
+        li.addEventListener("mouseenter", (e) => {
+          tooltip.style.display = "block";
+          tooltip.style.left = `${e.clientX + 14}px`;
+          tooltip.style.top = `${e.clientY - 20}px`;
+          tooltip.innerHTML = `<strong>${item.label}</strong><br/>${item.note}`;
+        });
+        li.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+        legend.appendChild(li);
+
+        startAngle = endAngle;
+      });
+
+      // Center Donut Label
+      const centerText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      centerText.setAttribute("x", cx);
+      centerText.setAttribute("y", cy - 3);
+      centerText.setAttribute("text-anchor", "middle");
+      centerText.setAttribute("fill", "currentColor");
+      centerText.setAttribute("font-size", "12");
+      centerText.setAttribute("font-weight", "800");
+      centerText.textContent = "TRIBAL SHARE";
+
+      const centerSub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      centerSub.setAttribute("x", cx);
+      centerSub.setAttribute("y", cy + 14);
+      centerSub.setAttribute("text-anchor", "middle");
+      centerSub.setAttribute("fill", "#ef4444");
+      centerSub.setAttribute("font-size", "13");
+      centerSub.setAttribute("font-weight", "900");
+      centerSub.textContent = "0% Recurring";
+
+      svg.appendChild(centerText);
+      svg.appendChild(centerSub);
+    }
+
+    renderPieChart("pieChart1", "legend1", chartData1, "₹");
+    renderPieChart("pieChart2", "legend2", chartData2, "₹");
+    renderPieChart("pieChart3", "legend3", chartData3, "₹");
+
+    // Dark / Light Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("srw_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("srw_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
+
+    // Font Size Controls
+    let fontScale = 1;
+    document.getElementById("fontInc").addEventListener("click", () => {
+      fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("fontDec").addEventListener("click", () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("fontReset").addEventListener("click", () => {
+      fontScale = 1;
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+
+    // In-Page Search & Find Next
+    const searchInput = document.getElementById("searchInput");
+    const searchCount = document.getElementById("searchCount");
+    const nextMatchBtn = document.getElementById("nextMatchBtn");
+    let matches = [];
+    let currentMatchIdx = -1;
+
+    function clearHighlights() {
+      document.querySelectorAll("mark.search-hl").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+      matches = [];
+      currentMatchIdx = -1;
+      searchCount.textContent = "0/0";
+    }
+
+    function highlightMatches(term) {
+      clearHighlights();
+      if (!term || term.trim().length < 2) return;
+      const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+      const walker = document.createTreeWalker(document.getElementById("mainContent"), NodeFilter.SHOW_TEXT, null, false);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && !["SCRIPT", "STYLE", "SVG", "TEXT"].includes(node.parentNode.tagName) && regex.test(node.nodeValue)) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(regex);
+        parts.forEach((part) => {
+          if (part.toLowerCase() === term.toLowerCase()) {
+            const mark = document.createElement("mark");
+            mark.className = "search-hl";
+            mark.textContent = part;
+            frag.appendChild(mark);
+            matches.push(mark);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+      if (matches.length > 0) {
+        jumpToMatch(0);
+      }
+    }
+
+    function jumpToMatch(idx) {
+      if (matches.length === 0) return;
+      matches.forEach((m) => m.classList.remove("current-hl"));
+      currentMatchIdx = (idx + matches.length) % matches.length;
+      const target = matches[currentMatchIdx];
+      target.classList.add("current-hl");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      searchCount.textContent = `${currentMatchIdx + 1}/${matches.length}`;
+    }
+
+    searchInput.addEventListener("input", (e) => highlightMatches(e.target.value));
+    nextMatchBtn.addEventListener("click", () => jumpToMatch(currentMatchIdx + 1));
+
+    // Copy Report Text
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const text = document.getElementById("mainContent").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => (btn.textContent = "📋 Copy"), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
